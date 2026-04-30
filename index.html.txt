@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Home</title>
+    <style>
+        /* --- Color Palette & Variables --- */
+        :root {
+            --bg-color: #f7f7f6; 
+            --text-main: #2b2b2b; 
+            --text-muted: #666666; 
+            --border-color: #d1d1d1; 
+            --card-bg: #ffffff;
+        }
+
+        /* --- Global Styles --- */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Georgia', serif; 
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-weight: normal;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        p {
+            color: var(--text-muted);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            max-width: 700px;
+        }
+
+        a {
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-color);
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--text-main);
+            color: #000000;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 4rem;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            margin-left: 1.5rem;
+            border: none;
+            color: var(--text-muted);
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        section {
+            margin-bottom: 6rem;
+        }
+
+        /* --- Specific Sections --- */
+        
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            filter: grayscale(20%); /* Slight desaturation to match the monochrome vibe */
+            transition: filter 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            filter: grayscale(0%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .project-card h3 {
+            margin-top: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .resume-item {
+            margin-bottom: 2rem;
+        }
+
+        .resume-item h3 {
+            margin-bottom: 0.2rem;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .resume-date {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            text-align: center;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            nav a {
+                margin-left: 0;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div><strong>YOUR NAME</strong></div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <img src="Assets/profile.jpg" alt="Profile Picture" class="profile-pic">
+        
+        <h1>Hi, I'm [Your Name].<br>I am a [Profession] specializing in [Niche].</h1>
+        <p>This is my digital home base where I share my work, my background, and how to get in touch with me. I believe in minimal design, clear communication, and purposeful work.</p>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I have spent the last [X] years working at the intersection of [Skill 1] and [Skill 2]. My approach is rooted in simplicity, ensuring that every project is effective and beautifully crafted. When I'm not working, you can find me [Personal Hobby or Interest].</p>
+    </section>
+
+    <section id="work">
+        <h2>Selected Work</h2>
+        <p>A collection of projects I am particularly proud of.</p>
+        
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Project Alpha</h3>
+                <p>A minimalist approach to solving a complex workflow problem, resulting in a 30% increase in efficiency.</p>
+                <a href="#">View Project &rarr;</a>
+            </div>
+            <div class="project-card">
+                <h3>Project Beta</h3>
+                <p>An editorial design overhaul for a digital publication, focusing on typography and readability.</p>
+                <a href="#">View Project &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2>Experience</h2>
+        <p><a href="path/to/your-resume.pdf" target="_blank">Download Full Resume (PDF)</a></p>
+        
+        <div class="resume-item">
+            <h3>Current Role</h3>
+            <span class="resume-date">Company Name | 2022 – Present</span>
+            <p>Led the design and development of core features, focusing on a clean, accessible user experience.</p>
+        </div>
+
+        <div class="resume-item">
+            <h3>Previous Role</h3>
+            <span class="resume-date">Previous Company | 2019 – 2022</span>
+            <p>Collaborated with cross-functional teams to deliver high-quality digital products within strict deadlines.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <p>I am currently open to new opportunities and collaborations. Feel free to reach out if you'd like to connect.</p>
+        <p>
+            <a href="mailto:your.email@example.com">Email Me</a> &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+        </p>
+    </section>
+
+    <footer>
+        &copy; 2026 [Your Name]. All rights reserved.
+    </footer>
+</div>
+
+</body>
+</html>
